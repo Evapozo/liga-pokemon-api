@@ -9,7 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
-
+//un controlador no usa el repositorio directamente  
 @Service
 @RequiredArgsConstructor
 public class PokemonService {

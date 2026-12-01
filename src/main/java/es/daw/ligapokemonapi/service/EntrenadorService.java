@@ -14,6 +14,7 @@ public class EntrenadorService {
     private final EntrenadorRepository entrenadorRepository;
 
     public List<Entrenador> listar() {
+
         return entrenadorRepository.findAll();
     }
 }

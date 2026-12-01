@@ -36,6 +36,6 @@ public class Pokemon {
     private LocalDate fechaCaptura;
 
     @ManyToOne(fetch = FetchType.LAZY, optional = false)
-    @JoinColumn(name = "entrenador_id")
+    @JoinColumn(name = "entrenador_id") //FK hacia la entidad Entrenador
     private Entrenador entrenador;
 }

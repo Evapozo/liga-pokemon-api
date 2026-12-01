@@ -34,5 +34,15 @@ public class Usuario {
             joinColumns = @JoinColumn(name = "usuario_id"),
             inverseJoinColumns = @JoinColumn(name = "rol_id"))
     @Builder.Default
-    private Set<Rol> roles = new HashSet<>();
+    private Set<Rol> roles = new HashSet<>(); //no hay un usuario con el mismo rol.
+
+    //METODO HELPER
+    // En Usuario
+    public void addRol(Rol rol) {
+        this.roles.add(rol);
+    }
+
+    public void removeRol(Rol rol) {
+        this.roles.remove(rol);
+    }
 }

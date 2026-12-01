@@ -11,7 +11,7 @@ import java.util.List;
  * entidad del lado uno a muchos con la entidad Pokemon.
  */
 @Entity
-@Table(name = "entrenador")
+@Table(name = "entrenador") //entrenador-liga
 @Getter
 @Setter
 @NoArgsConstructor
@@ -29,7 +29,21 @@ public class Entrenador {
     @Column(nullable = false, length = 50)
     private String ciudad;
 
-    @OneToMany(mappedBy = "entrenador")
+    //es LAZY por defecto. (enum)
+    @OneToMany(fetch = FetchType.LAZY, mappedBy = "entrenador")
     @Builder.Default
     private List<Pokemon> pokemon = new ArrayList<>();
+
+
+    //METODO HELPER paso 2.5
+    // En Entrenador bidireccional, para que se mantenga la consistencia de la relación, hay que actualizar ambos lados de la relación.
+    public void addPokemon(Pokemon pokemon) {
+        pokemon.setEntrenador(this);    // lado propietario: esto es lo que se guarda
+        this.pokemon.add(pokemon);      // lado inverso: para que Java esté sincronizado
+    }
+
+    public void removePokemon(Pokemon pokemon) {
+        this.pokemon.remove(pokemon);
+        pokemon.setEntrenador(null);
+    }
 }
