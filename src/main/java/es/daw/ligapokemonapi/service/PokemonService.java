@@ -6,6 +6,7 @@ import es.daw.ligapokemonapi.exception.RecursoNoEncontradoException;
 import es.daw.ligapokemonapi.repository.EntrenadorRepository;
 import es.daw.ligapokemonapi.repository.PokemonRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.data.jpa.repository.support.SimpleJpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -15,6 +16,7 @@ import java.util.List;
 public class PokemonService {
 
     private final PokemonRepository pokemonRepository;
+    private final EntrenadorRepository entrenadorRepository;
 
     public List<Pokemon> listar() {
         return pokemonRepository.findAll();
@@ -24,6 +26,17 @@ public class PokemonService {
         return pokemonRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el Pokémon con id " + id));
     }
+    //RETO 2.
+    public List<Pokemon> listarPorEntrenadorId(Long entrenadorId) {
+        //1. Compobar que el id del entrenador existe, el metodo lo proporciona jpa
+        if(!entrenadorRepository.existsById(entrenadorId)) {
+            throw new RecursoNoEncontradoException("No existe el entrenador con id " + entrenadorId);
+        }
+        //2. Obtener del repositorio los datos, la lista de pokemon filtrado por id de entrenador.
+        return pokemonRepository.findByEntrenadorId(entrenadorId);
+    }
+
+
 }
 
 
