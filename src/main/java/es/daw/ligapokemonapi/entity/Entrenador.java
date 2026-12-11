@@ -11,7 +11,8 @@ import java.util.List;
  * entidad del lado uno a muchos con la entidad Pokemon.
  */
 @Entity
-@Table(name = "entrenador") //entrenador-liga
+@Table(name = "entrenador") //entrenador-liga etiquetas jpa
+//etiquetas de lombok
 @Getter
 @Setter
 @NoArgsConstructor
@@ -26,12 +27,13 @@ public class Entrenador {
     @Column(nullable = false, unique = true, length = 50)
     private String nombre;
 
-    @Column(nullable = false, length = 50)
+    @Column(nullable = false, length = 50) //(name = "nombre")
     private String ciudad;
 
     //es LAZY por defecto. (enum)
     @OneToMany(fetch = FetchType.LAZY, mappedBy = "entrenador")
-    @Builder.Default
+    @Builder.Default // el valor por defecto lo mantenga
+    //para cualquier atributo que este incializado
     private List<Pokemon> pokemon = new ArrayList<>();
 
 

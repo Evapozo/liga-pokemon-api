@@ -12,6 +12,6 @@ public class EntrenadorMapper {
                 entrenador.getId(),
                 entrenador.getNombre(),
                 entrenador.getCiudad(),
-                entrenador.getPokemon().size());
+                entrenador.getPokemon().size()); //"numPokemon"
     }
 }
