@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.data.jpa.repository.support.SimpleJpaRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 //un controlador no usa el repositorio directamente  
 @Service
@@ -34,6 +35,15 @@ public class PokemonService {
         }
         //2. Obtener del repositorio los datos, la lista de pokemon filtrado por id de entrenador.
         return pokemonRepository.findByEntrenadorId(entrenadorId);
+    }
+
+    public Pokemon capturar(Pokemon pokemon, Long entrenadorId) {
+        Entrenador entrenador = entrenadorRepository.findById(entrenadorId)
+                .orElseThrow(() -> new RecursoNoEncontradoException("No existe el entrenador con id " + entrenadorId));
+
+        pokemon.setFechaCaptura(LocalDate.now());
+        entrenador.addPokemon(pokemon);              // helper del paso 2.5
+        return pokemonRepository.save(pokemon);
     }
 
 

@@ -3,6 +3,7 @@ package es.daw.ligapokemonapi.controller;
 import es.daw.ligapokemonapi.dto.EntrenadorResponse;
 import es.daw.ligapokemonapi.dto.PokemonResponse;
 import es.daw.ligapokemonapi.entity.Entrenador;
+import es.daw.ligapokemonapi.entity.Pokemon;
 import es.daw.ligapokemonapi.mapper.EntrenadorMapper;
 import es.daw.ligapokemonapi.mapper.PokemonMapper;
 import es.daw.ligapokemonapi.service.EntrenadorService;
@@ -57,7 +58,7 @@ public class EntrenadorRestController {
         //si ciudad
 //       return ResponseEntity.ok(entrenadorMapper.toDto(entrenadorService.findById(id).get()
 //        ));
-        return EntrenadorService.buscarPorId(id)
+        return entrenadorService.buscarPorId(id)
                 .map(entrenador -> ResponseEntity.ok(entrenadorMapper.toDto(entrenador)))
                 .orElse(ResponseEntity.notFound().build());
     }
@@ -76,4 +77,16 @@ public class EntrenadorRestController {
 
     }
 
+    //RETOS PASO 3 PUNTO 2 Semantica mal pero funciona
+    @GetMapping("/{id}")
+    public ResponseEntity<List<PokemonResponse>> listarEntrenadorPorId(@PathVariable("id") Long id) {
+        List<Pokemon> entidadesPokemon = pokemonService.listarPorEntrenadorId(id);
+        List<PokemonResponse> respuesta = new ArrayList<>();
+
+        entidadesPokemon.forEach(pokemon -> {
+            respuesta.add(pokemonMapper.toDto(pokemon));
+        });
+        return ResponseEntity.ok(respuesta);
+
+    }
 }

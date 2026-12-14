@@ -1,15 +1,15 @@
 package es.daw.ligapokemonapi.controller;
 
+import es.daw.ligapokemonapi.dto.PokemonRequest;
 import es.daw.ligapokemonapi.dto.PokemonResponse;
 import es.daw.ligapokemonapi.entity.Pokemon;
 import es.daw.ligapokemonapi.mapper.PokemonMapper;
 import es.daw.ligapokemonapi.service.PokemonService;
+import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PathVariable;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -39,4 +39,16 @@ public class PokemonRestController {
     public ResponseEntity<PokemonResponse> buscar(@PathVariable Long id) {
         return ResponseEntity.ok(pokemonMapper.toDto(pokemonService.buscarPorId(id)));
     }
+
+    @PostMapping
+    public ResponseEntity<PokemonResponse> capturar(@Valid @RequestBody PokemonRequest pokemonRequest) {
+        //1. Convertir el dto PokemonRequest en Entity Pokemon
+        Pokemon pokemon = pokemonMapper.toEntity(pokemonRequest);
+
+        //2. Capturar y me devuelve el objeto capturado
+        Pokemon capturado = pokemonService.capturar(pokemon, pokemonRequest.entrenadorId());
+        //es un record no se accede por getters
+        return ResponseEntity.status(HttpStatus.CREATED).body(pokemonMapper.toDto(capturado));
+    }
+
 }

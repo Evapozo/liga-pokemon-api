@@ -7,6 +7,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
+ * Entity solo se comunica con la bd
  * Clase que representa un Entrenador en la aplicación.
  * entidad del lado uno a muchos con la entidad Pokemon.
  */
