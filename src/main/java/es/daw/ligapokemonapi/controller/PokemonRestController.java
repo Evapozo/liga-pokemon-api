@@ -2,6 +2,7 @@ package es.daw.ligapokemonapi.controller;
 
 import es.daw.ligapokemonapi.dto.PokemonRequest;
 import es.daw.ligapokemonapi.dto.PokemonResponse;
+import es.daw.ligapokemonapi.dto.PokemonUpdateRequest;
 import es.daw.ligapokemonapi.entity.Pokemon;
 import es.daw.ligapokemonapi.mapper.PokemonMapper;
 import es.daw.ligapokemonapi.service.PokemonService;
@@ -42,13 +43,30 @@ public class PokemonRestController {
 
     @PostMapping
     public ResponseEntity<PokemonResponse> capturar(@Valid @RequestBody PokemonRequest pokemonRequest) {
-        //1. Convertir el dto PokemonRequest en Entity Pokemon
+        // 1. Convertir el DTO PokemonRequest en Entity Pokemon
         Pokemon pokemon = pokemonMapper.toEntity(pokemonRequest);
 
-        //2. Capturar y me devuelve el objeto capturado
-        Pokemon capturado = pokemonService.capturar(pokemon, pokemonRequest.entrenadorId());
-        //es un record no se accede por getters
-        return ResponseEntity.status(HttpStatus.CREATED).body(pokemonMapper.toDto(capturado));
+        // 2. Capturar y me devuelve el objeto capturado
+        Pokemon capturado = pokemonService.capturar(pokemon,pokemonRequest.entrenadorId());
+
+        // 3. PENDIENTE EXPLICAR URI!!!!
+        //return ResponseEntity.ok(pokemonMapper.toDto(capturado));
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body(pokemonMapper.toDto(capturado));
+    }
+
+    //paso 4.4
+    @PutMapping("/{id}")
+    public ResponseEntity<PokemonResponse> entrenar(@PathVariable Long id,
+                                                    @Valid @RequestBody PokemonUpdateRequest request) {
+        Pokemon entrenado = pokemonService.entrenar(id, request.apodo(), request.nivel());
+        return ResponseEntity.ok(pokemonMapper.toDto(entrenado));
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> liberar(@PathVariable Long id) {
+        pokemonService.liberar(id);
+        return ResponseEntity.noContent().build();
     }
 
 }

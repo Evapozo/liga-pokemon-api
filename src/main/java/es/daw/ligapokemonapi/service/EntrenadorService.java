@@ -44,4 +44,22 @@ public class EntrenadorService {
                 );
     }
 
+    //RETO 1 paso 4
+    public Entrenador crear(Entrenador entrenador) {
+        return entrenadorRepository.save(entrenador);
+    }
+
+    //RETO 3 paso 4
+    public Entrenador actualizar(Long id, String nombre, String ciudad) {
+        Entrenador entrenador = buscarPorId(id);
+        entrenador.setNombre(nombre.trim());
+        entrenador.setCiudad(ciudad.trim());
+        return entrenadorRepository.save(entrenador);
+    }
+    //RETO 4 paso 4
+    public void eliminar(Long id) {
+        Entrenador entrenador = buscarPorId(id);
+        entrenadorRepository.delete(entrenador);
+    }
+
 }

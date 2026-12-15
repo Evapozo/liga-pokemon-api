@@ -14,4 +14,16 @@ base de datos en memoria con jpa hibernate al ejecutar la aplicacion. Se puede v
 2. PokemonService.listarPorEntrenadorId(Long entrenadorId)
 3. EntrenadorRestController.listarPokemonByEntrenadorId(Long idEntrenador)
 
-## paso 4
+## retos del paso 4
+1. crear EntrenadorRequest (record) con nombre y ciudad y añadir validaciones
+    crear toModelEntity en EntrenadorMapper
+    EntrenadorService metodo crear
+    Controller endpoint crear
+2. la primera vez que ejecutas crear con nombre ash se crea en la bd
+    pero la segunda vez da un error 500, ya que en la entidad entrendaor el nombre es unique=true.
+3. Entrenador service metodo actualizar
+    Controller metodo actualizar
+4. Service metodo eliminar y en Controller, no se borra aquellos entrenadores que tienen pokemon error 500.
+si al liberar hay que devolver algo habria que actualizar
+
+

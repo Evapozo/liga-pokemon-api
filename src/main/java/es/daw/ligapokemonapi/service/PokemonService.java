@@ -6,12 +6,11 @@ import es.daw.ligapokemonapi.exception.RecursoNoEncontradoException;
 import es.daw.ligapokemonapi.repository.EntrenadorRepository;
 import es.daw.ligapokemonapi.repository.PokemonRepository;
 import lombok.RequiredArgsConstructor;
-import org.springframework.data.jpa.repository.support.SimpleJpaRepository;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
 import java.util.List;
-//un controlador no usa el repositorio directamente  
+
 @Service
 @RequiredArgsConstructor
 public class PokemonService {
@@ -27,26 +26,41 @@ public class PokemonService {
         return pokemonRepository.findById(id)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el Pokémon con id " + id));
     }
-    //RETO 2.
-    public List<Pokemon> listarPorEntrenadorId(Long entrenadorId) {
-        //1. Compobar que el id del entrenador existe, el metodo lo proporciona jpa
-        if(!entrenadorRepository.existsById(entrenadorId)) {
-            throw new RecursoNoEncontradoException("No existe el entrenador con id " + entrenadorId);
+
+    public List<Pokemon> listarPorEntrenador(Long entrenadorId){
+        // REGLAS DE NEGOCIO Y VALIDACIONES
+        // 1. Comprobar que el id del entrenador existe
+        if(!entrenadorRepository.existsById(entrenadorId)){
+            throw new RecursoNoEncontradoException("No existe el Entrenador con id " + entrenadorId);
         }
-        //2. Obtener del repositorio los datos, la lista de pokemon filtrado por id de entrenador.
+
+        // 2. Obtener del repositorio los datos (la lista de pokemon filtrado por id de entrenador)
         return pokemonRepository.findByEntrenadorId(entrenadorId);
+
     }
 
+    // paso 4.3
     public Pokemon capturar(Pokemon pokemon, Long entrenadorId) {
         Entrenador entrenador = entrenadorRepository.findById(entrenadorId)
                 .orElseThrow(() -> new RecursoNoEncontradoException("No existe el entrenador con id " + entrenadorId));
 
         pokemon.setFechaCaptura(LocalDate.now());
         entrenador.addPokemon(pokemon);              // helper del paso 2.5
+
         return pokemonRepository.save(pokemon);
+    }
+
+    public Pokemon entrenar(Long id, String apodo, Integer nivel) {
+        Pokemon pokemon = buscarPorId(id);           // 404 si no existe (paso 5)
+        pokemon.setApodo(apodo);
+        pokemon.setNivel(nivel);
+        return pokemonRepository.save(pokemon);
+    }
+
+    public void liberar(Long id) {
+        Pokemon pokemon = buscarPorId(id);           // 404 si no existe (paso 5)
+        pokemonRepository.delete(pokemon);
     }
 
 
 }
-
-
