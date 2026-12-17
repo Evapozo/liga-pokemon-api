@@ -17,7 +17,7 @@ public class EntrenadorMapper {
     }
 
     public Entrenador toEntity(EntrenadorRequest request) {
-        return Entrenador.builder()
+        return Entrenador.builder() //si usas builder no se usa new
                 .nombre(request.nombre().trim())
                 .ciudad(request.ciudad().trim())
                 .build();

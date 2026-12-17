@@ -118,6 +118,7 @@ public class EntrenadorRestController {
     //RETO 1 paso 4
     @PostMapping
     public ResponseEntity<EntrenadorResponse> crear(@Valid @RequestBody EntrenadorRequest request) {
+        //valid comprueba todas las constraint
         Entrenador entrenador = entrenadorMapper.toEntity(request);
         Entrenador guardado = entrenadorService.crear(entrenador);
 
@@ -125,7 +126,7 @@ public class EntrenadorRestController {
                 .path("/{id}")
                 .buildAndExpand(guardado.getId())
                 .toUri();
-
+        //devuelve json en el body del response
         return ResponseEntity.created(uri).body(entrenadorMapper.toDto(guardado));
     }
 
@@ -133,15 +134,17 @@ public class EntrenadorRestController {
     @PutMapping("/{id}")
     public ResponseEntity<EntrenadorResponse> actualizar(@PathVariable Long id,
                                                          @Valid @RequestBody EntrenadorRequest request) {
-        Entrenador actualizado = entrenadorService.actualizar(id, request.nombre(), request.ciudad());
+        Entrenador actualizado = entrenadorService.actualizar(id, request);
         return ResponseEntity.ok(entrenadorMapper.toDto(actualizado));
     }
 
     //RETO 4 paso 4
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> borrar(@PathVariable Long id) {
+    public ResponseEntity<Void> eliminar(@PathVariable Long id) {
         entrenadorService.eliminar(id);
-        return ResponseEntity.noContent().build();
+        return ResponseEntity.noContent().build(); //204
+        //si intento borrar un entrenador que no existe error 404 not found de la excepción
+        //si intento borrar entrendor 1 error porque tiene pokemon
     }
 
 

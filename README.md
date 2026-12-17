@@ -26,4 +26,8 @@ base de datos en memoria con jpa hibernate al ejecutar la aplicacion. Se puede v
 4. Service metodo eliminar y en Controller, no se borra aquellos entrenadores que tienen pokemon error 500.
 si al liberar hay que devolver algo habria que actualizar
 
+en la consola hibernate lanza tres querys, buscar de donde vienen: (una de ellas en el mapper)
+204 no content
+mirar donde devulve 404 response status de la excepción.
+
 

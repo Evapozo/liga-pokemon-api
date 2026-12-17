@@ -4,7 +4,7 @@ import jakarta.validation.constraints.*;
 //4.1
     public record PokemonRequest(
 
-            //del id se encarga la base de datos, no es necesario ponerlo en el request
+            //No tiene id: del id se encarga la base de datos, no es necesario ponerlo en el request
 
             @NotBlank(message = "La especie es obligatoria")
             @Size(max = 50, message = "La especie no puede superar los 50 caracteres")

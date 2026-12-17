@@ -11,7 +11,9 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.support.ServletUriComponentsBuilder;
 
+import java.net.URI;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -49,10 +51,18 @@ public class PokemonRestController {
         // 2. Capturar y me devuelve el objeto capturado
         Pokemon capturado = pokemonService.capturar(pokemon,pokemonRequest.entrenadorId());
 
+        URI uri = ServletUriComponentsBuilder.fromCurrentRequest()
+                .path("/{id")
+                .buildAndExpand(capturado.getId())
+                .toUri();
+
         // 3. PENDIENTE EXPLICAR URI!!!!
+        //201 con location
+        return ResponseEntity.created(uri).body(pokemonMapper.toDto(capturado));
+        //201 sin location
         //return ResponseEntity.ok(pokemonMapper.toDto(capturado));
-        return ResponseEntity.status(HttpStatus.CREATED)
-                .body(pokemonMapper.toDto(capturado));
+//        return ResponseEntity.status(HttpStatus.CREATED)
+//                .body(pokemonMapper.toDto(capturado));
     }
 
     //paso 4.4
@@ -64,7 +74,7 @@ public class PokemonRestController {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> liberar(@PathVariable Long id) {
+    public ResponseEntity<Void> liberar(@PathVariable Long id) { //no devuelve nada
         pokemonService.liberar(id);
         return ResponseEntity.noContent().build();
     }

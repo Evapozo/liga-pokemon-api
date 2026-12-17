@@ -7,6 +7,8 @@ import jakarta.validation.constraints.Size;
 
 public record PokemonUpdateRequest(
 
+        //creamos este porque solo podiamos actualizar apodo y nivel
+
         @Size(max = 50, message = "El apodo no puede superar los 50 caracteres")
         String apodo,
 

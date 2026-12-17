@@ -1,5 +1,6 @@
 package es.daw.ligapokemonapi.service;
 
+import es.daw.ligapokemonapi.dto.EntrenadorRequest;
 import es.daw.ligapokemonapi.entity.Entrenador;
 import es.daw.ligapokemonapi.exception.RecursoNoEncontradoException;
 import es.daw.ligapokemonapi.repository.EntrenadorRepository;
@@ -46,14 +47,15 @@ public class EntrenadorService {
 
     //RETO 1 paso 4
     public Entrenador crear(Entrenador entrenador) {
+
         return entrenadorRepository.save(entrenador);
     }
 
-    //RETO 3 paso 4
-    public Entrenador actualizar(Long id, String nombre, String ciudad) {
+    //RETO 3 paso 4 -> mirar pq usa aqui request
+    public Entrenador actualizar(Long id, EntrenadorRequest request) {
         Entrenador entrenador = buscarPorId(id);
-        entrenador.setNombre(nombre.trim());
-        entrenador.setCiudad(ciudad.trim());
+        entrenador.setNombre(request.nombre().trim());
+        entrenador.setCiudad(request.ciudad().trim());
         return entrenadorRepository.save(entrenador);
     }
     //RETO 4 paso 4

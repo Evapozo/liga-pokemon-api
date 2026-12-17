@@ -38,7 +38,10 @@ public class Entrenador {
     private List<Pokemon> pokemon = new ArrayList<>();
 
 
-    //METODO HELPER paso 2.5
+    // ------------- MÉTODOS HELPER -----------
+    // BIDIRECCIONALIDAD.
+    // EL ENTRENADOR CONOCE AL POKEMON QUE ENTRENA
+    // EL POKEMON SABE QUE ENTRENADOR LE ENTRENA
     // En Entrenador bidireccional, para que se mantenga la consistencia de la relación, hay que actualizar ambos lados de la relación.
     public void addPokemon(Pokemon pokemon) {
         pokemon.setEntrenador(this);    // lado propietario: esto es lo que se guarda
