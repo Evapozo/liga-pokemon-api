@@ -2,8 +2,10 @@ package es.daw.ligapokemonapi.service;
 
 import es.daw.ligapokemonapi.dto.EntrenadorRequest;
 import es.daw.ligapokemonapi.entity.Entrenador;
+import es.daw.ligapokemonapi.exception.ConflictoException;
 import es.daw.ligapokemonapi.exception.RecursoNoEncontradoException;
 import es.daw.ligapokemonapi.repository.EntrenadorRepository;
+import es.daw.ligapokemonapi.repository.PokemonRepository;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +17,7 @@ import java.util.Optional;
 public class EntrenadorService {
 
     private final EntrenadorRepository entrenadorRepository;
+    private final PokemonRepository pokemonRepository;
 
     public List<Entrenador> listar() {
         return entrenadorRepository.findAll();
@@ -61,6 +64,11 @@ public class EntrenadorService {
     //RETO 4 paso 4
     public void eliminar(Long id) {
         Entrenador entrenador = buscarPorId(id);
+
+        //Regla de negocio si el entrenador tiene pokemon capturados,propagar ConflictoException
+        if (pokemonRepository.existsByEntrenadorId(id)) {
+            throw new ConflictoException("No se puede eliminar el entrenador " + entrenador.getNombre() + " porque tiene pokemon capturados");
+        }
         entrenadorRepository.delete(entrenador);
     }
 

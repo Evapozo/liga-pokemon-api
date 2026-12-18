@@ -43,6 +43,7 @@ public class PokemonRestController {
         return ResponseEntity.ok(pokemonMapper.toDto(pokemonService.buscarPorId(id)));
     }
 
+    //INSERT puedo insertar pokemon con el mismo nombre y apodo, tiene id autoincrement
     @PostMapping
     public ResponseEntity<PokemonResponse> capturar(@Valid @RequestBody PokemonRequest pokemonRequest) {
         // 1. Convertir el DTO PokemonRequest en Entity Pokemon

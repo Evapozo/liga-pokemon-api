@@ -17,6 +17,7 @@ public interface EntrenadorRepository extends JpaRepository<Entrenador, Long> {
     //sin necesidad de montar query, spring data jpa genera la query a partir del nombre del método.
     // List<Entrenador> findByCiudadAndNombre(String ciudad, String nombre);
 
-
-
+    //PENDIENTE!! Usar consulta derivada para buscar un entrenador por nombre
+    //public abstract TODOS!!!
+    //boolean existsByName(String name);
 }

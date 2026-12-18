@@ -118,6 +118,11 @@ public class EntrenadorRestController {
     //RETO 1 paso 4
     @PostMapping
     public ResponseEntity<EntrenadorResponse> crear(@Valid @RequestBody EntrenadorRequest request) {
+        //PENDIENTE
+        //Regla de negocio: verificar si existe en bd un entrenador con ese nombre
+        //Uso de excepcion propia CpnflictoException. Ya existe entrenador con el nombre ...
+        //if()
+
         //valid comprueba todas las constraint
         Entrenador entrenador = entrenadorMapper.toEntity(request);
         Entrenador guardado = entrenadorService.crear(entrenador);

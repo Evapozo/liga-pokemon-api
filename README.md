@@ -30,4 +30,9 @@ en la consola hibernate lanza tres querys, buscar de donde vienen: (una de ellas
 204 no content
 mirar donde devulve 404 response status de la excepción.
 
+## excepciones no capturadas
+1. endpoint mal escrito GET http://localhost:8080/api/v1/pokemons 404
+2. PUT http://localhost:8080/api/v1/pokemon método no permitido 405 ({id})
+
+
 
